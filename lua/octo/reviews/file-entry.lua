@@ -53,6 +53,8 @@ FileEntry.__index = FileEntry
 FileEntry.winopts = {
   foldmethod = "diff",
   foldlevel = 0,
+  relativenumber = false,
+  number = true,
   cursorlineopt = "number", -- disable cursorline due to Neovim bug https://github.com/neovim/neovim/issues/9800
 }
 
@@ -355,6 +357,7 @@ end
 
 -- activate the diff between right and left panels
 function FileEntry:show_diff()
+  local view = vim.fn.winsaveview()
   for _, bufid in ipairs { self.left_bufid, self.right_bufid } do
     vim.api.nvim_buf_call(bufid, function()
       -- Only trigger ft detect event for non local files to avoid triggering ftplugins for nothing
@@ -368,6 +371,7 @@ function FileEntry:show_diff()
       pcall(vim.cmd.exec, [["normal! \<c-y>"]])
     end)
   end
+  vim.fn.winrestview(view)
 end
 
 function FileEntry:attach_buffers()

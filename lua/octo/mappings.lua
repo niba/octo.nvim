@@ -41,6 +41,9 @@ local create_reaction_picker = function()
 end
 
 return {
+  show_review_thread = function()
+    require("octo.reviews.thread-panel").show_review_threads(true)
+  end,
   repo_options = function()
     local commands = require("octo.commands").commands
 
@@ -354,6 +357,9 @@ return {
   end,
   react_confused = function()
     require("octo.commands").reaction_action "confused"
+  end,
+  review_start_or_resume = function()
+    reviews.start_or_resume_review()
   end,
   review_start = function()
     reviews.start_review()

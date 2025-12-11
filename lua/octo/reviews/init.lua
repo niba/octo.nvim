@@ -310,9 +310,9 @@ function Review:update_threads(threads)
       thread.startDiffSide = thread.diffSide
       thread.originalStartLine = thread.originalLine
     end
-    if not thread.isOutdated then
+    -- if not thread.isOutdated then
       self.threads[thread.id] = thread
-    end
+    -- end
   end
   if self.layout then
     self.layout.file_panel:render()
